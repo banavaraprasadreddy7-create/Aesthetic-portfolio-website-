@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 function isWebGLAvailable(): boolean {
   try {
@@ -7,34 +7,33 @@ function isWebGLAvailable(): boolean {
       window.WebGLRenderingContext &&
       (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
     );
-  } catch (e) {
+  } catch {
     return false;
   }
 }
 
 export function useLabMode() {
+  const [webGLSupported] = useState<boolean>(() => isWebGLAvailable());
+
   const [is3DMode, setIs3DMode] = useState<boolean>(() => {
+    const supported = isWebGLAvailable();
+    if (!supported) {
+      return false;
+    }
     const saved = localStorage.getItem('ece_portfolio_lab_mode');
     if (saved !== null) {
       return saved === '3d';
     }
-    return isWebGLAvailable();
+    return true;
   });
 
-  const [webGLSupported, setWebGLSupported] = useState<boolean>(true);
-
-  useEffect(() => {
-    const supported = isWebGLAvailable();
-    setWebGLSupported(supported);
-    if (!supported && is3DMode) {
-      setIs3DMode(false);
-    }
-  }, []);
-
   const toggleLabMode = () => {
-    const nextMode = !is3DMode;
-    setIs3DMode(nextMode);
-    localStorage.setItem('ece_portfolio_lab_mode', nextMode ? '3d' : '2d');
+    if (!webGLSupported) return;
+    setIs3DMode((prev) => {
+      const nextMode = !prev;
+      localStorage.setItem('ece_portfolio_lab_mode', nextMode ? '3d' : '2d');
+      return nextMode;
+    });
   };
 
   return {

@@ -2,6 +2,11 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { useRef, useMemo, Suspense } from 'react';
 import * as THREE from 'three';
 
+function pseudoRandom(seed: number): number {
+  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
 interface ECE3DBackgroundProps {
   is3DMode?: boolean;
 }
@@ -80,11 +85,11 @@ function DenseMotherboardScene() {
   const pulseCount = 100;
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const pulseState = useMemo(() => {
-    return Array.from({ length: pulseCount }, () => ({
-      pathIdx: Math.floor(Math.random() * pulsePaths.length),
-      progress: Math.random(),
-      speed: 0.004 + Math.random() * 0.006,
-      scale: 0.07 + Math.random() * 0.04
+    return Array.from({ length: pulseCount }, (_, i) => ({
+      pathIdx: Math.floor(pseudoRandom(i * 4 + 1) * pulsePaths.length),
+      progress: pseudoRandom(i * 4 + 2),
+      speed: 0.004 + pseudoRandom(i * 4 + 3) * 0.006,
+      scale: 0.07 + pseudoRandom(i * 4 + 4) * 0.04
     }));
   }, [pulsePaths]);
 
@@ -103,7 +108,7 @@ function DenseMotherboardScene() {
         p.progress = (p.progress + p.speed) % 1;
         const line = pulsePaths[p.pathIdx];
 
-        let pos = new THREE.Vector3();
+        const pos = new THREE.Vector3();
         if (p.progress < 0.33) {
           const t = p.progress / 0.33;
           pos.lerpVectors(line[0], line[1], t);

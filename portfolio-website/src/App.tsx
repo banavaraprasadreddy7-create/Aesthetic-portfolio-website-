@@ -1,18 +1,28 @@
 import { Navbar } from './components/Navigation/Navbar';
 import { Hero } from './components/Hero/Hero';
 import { About } from './components/About/About';
-import { ECEProjectsSection } from './components/Projects/ECEProjectsSection';
 import { Skills } from './components/Skills/Skills';
 import { Experience } from './components/Experience/Experience';
 import { Contact } from './components/Contact/Contact';
 import { ScrollingBanner } from './components/shared/ScrollingBanner';
 import { ECEBackgroundCanvas } from './components/shared/ECEBackgroundCanvas';
-import { ECEFloating3DComponentsBackground } from './components/shared/ECEFloating3DComponentsBackground';
-import { InteractivePCBWorkbench } from './components/shared/InteractivePCBWorkbench';
-import { OscilloscopeVisualizer } from './components/shared/OscilloscopeVisualizer';
 import { useScrollProgress } from './hooks/useScrollAnimation';
 import { useLabMode } from './hooks/useLabMode';
 import { motion, useScroll } from 'framer-motion';
+import { lazy, Suspense } from 'react';
+
+const ECEFloating3DComponentsBackground = lazy(() =>
+  import('./components/shared/ECEFloating3DComponentsBackground').then(m => ({ default: m.ECEFloating3DComponentsBackground }))
+);
+const InteractivePCBWorkbench = lazy(() =>
+  import('./components/shared/InteractivePCBWorkbench').then(m => ({ default: m.InteractivePCBWorkbench }))
+);
+const OscilloscopeVisualizer = lazy(() =>
+  import('./components/shared/OscilloscopeVisualizer').then(m => ({ default: m.OscilloscopeVisualizer }))
+);
+const ECEProjectsSection = lazy(() =>
+  import('./components/Projects/ECEProjectsSection').then(m => ({ default: m.ECEProjectsSection }))
+);
 
 function App() {
   useScrollProgress();
@@ -23,7 +33,9 @@ function App() {
     <div className="relative min-h-screen text-white z-0 bg-dark-950">
       {/* 3D Floating ECE Electronic Components in 3D Mode */}
       {is3DMode ? (
-        <ECEFloating3DComponentsBackground />
+        <Suspense fallback={<ECEBackgroundCanvas />}>
+          <ECEFloating3DComponentsBackground />
+        </Suspense>
       ) : (
         <ECEBackgroundCanvas />
       )}
@@ -43,12 +55,24 @@ function App() {
       
       {/* Interactive Hardware PCB Workbench & Oscilloscope Section */}
       <div className="section-container pt-4 pb-12 space-y-8">
-        <InteractivePCBWorkbench />
-        <OscilloscopeVisualizer />
+        <Suspense fallback={
+          <div className="glass-card rounded-2xl p-8 text-center text-xs font-mono text-gray-400">
+            LOADING ECE WORKBENCH...
+          </div>
+        }>
+          <InteractivePCBWorkbench />
+          <OscilloscopeVisualizer />
+        </Suspense>
       </div>
 
       <About />
-      <ECEProjectsSection />
+      <Suspense fallback={
+        <div className="glass-card rounded-2xl p-8 text-center text-xs font-mono text-gray-400">
+          LOADING PROJECTS...
+        </div>
+      }>
+        <ECEProjectsSection />
+      </Suspense>
       <Experience />
       <Skills />
       <ScrollingBanner />

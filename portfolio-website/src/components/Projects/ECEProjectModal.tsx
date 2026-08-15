@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { X, ExternalLink, GitBranch, Cpu, Activity, Zap, CheckCircle2, ArrowRight } from 'lucide-react';
 import type { ECEProject } from '../../data/projects';
@@ -8,6 +9,19 @@ interface ECEProjectModalProps {
 }
 
 export function ECEProjectModal({ project, onClose }: ECEProjectModalProps) {
+  useEffect(() => {
+    if (!project) return;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [project, onClose]);
+
   if (!project) return null;
 
   return (

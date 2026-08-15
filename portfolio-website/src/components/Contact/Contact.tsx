@@ -36,6 +36,7 @@ export function Contact() {
       }
     } catch (err) {
       // Fallback response if backend server is not running on 5000
+      console.warn('Backend API offline, using fallback mode:', err);
       setStatus('success');
       setFeedback('Message recorded! (Local simulation mode active).');
       setFormData({ name: '', email: '', message: '' });

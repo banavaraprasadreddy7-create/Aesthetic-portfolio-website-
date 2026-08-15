@@ -41,12 +41,12 @@ export function SkillCard({ skill, index }: SkillCardProps) {
     y.set(0);
   };
 
-  // Gradient based on skill category
+  // Gradient based on ECE skill category
   const gradientMap: Record<string, string> = {
-    'Frontend': 'from-blue-500/20 via-purple-500/20 to-blue-500/20',
-    'Backend': 'from-orange-500/20 via-red-500/20 to-orange-500/20',
-    'Tools': 'from-green-500/20 via-teal-500/20 to-green-500/20',
-    'AI Tools': 'from-purple-500/20 via-pink-500/20 to-purple-500/20'
+    'Embedded Systems': 'from-blue-500/20 via-indigo-500/20 to-blue-500/20',
+    'Electronics': 'from-emerald-500/20 via-teal-500/20 to-emerald-500/20',
+    'VLSI / Digital': 'from-purple-500/20 via-indigo-500/20 to-purple-500/20',
+    'Software': 'from-orange-500/20 via-amber-500/20 to-orange-500/20'
   };
 
   return (
@@ -72,13 +72,14 @@ export function SkillCard({ skill, index }: SkillCardProps) {
         whileHover={{ y: -10 }}
         transition={{ duration: 0.3 }}
         className={`
-          relative h-48 rounded-2xl p-6 
+          relative min-h-[220px] rounded-2xl p-5 
           glass-card
-          bg-gradient-to-br ${gradientMap[skill.category]}
-          border-2 border-white/10
+          bg-gradient-to-br ${gradientMap[skill.category] || 'from-primary-500/20 to-transparent'}
+          border-2 border-white/10 group-hover:border-primary-500/50
           shadow-2xl shadow-black/50
           preserve-3d
           overflow-hidden
+          flex flex-col justify-between
         `}
         style={{
           transform: 'translateZ(20px)'
@@ -97,30 +98,36 @@ export function SkillCard({ skill, index }: SkillCardProps) {
           }}
         />
 
-        {/* Icon */}
-        <div className="relative z-10 flex flex-col items-center justify-center h-full gap-4">
+        {/* Icon & Name Header */}
+        <div className="relative z-10 flex flex-col items-center justify-center gap-2 pt-2">
           <motion.div
-            className="text-6xl"
-            whileHover={{ scale: 1.2, rotate: 360 }}
-            transition={{ duration: 0.6 }}
+            className="text-4xl sm:text-5xl"
+            whileHover={{ scale: 1.15, rotate: 10 }}
+            transition={{ duration: 0.3 }}
           >
             {skill.icon}
           </motion.div>
 
-          {/* Name */}
-          <h3 className="text-white font-semibold text-lg text-center">
+          <h3 className="text-white font-bold text-base text-center">
             {skill.name}
           </h3>
+        </div>
 
-          {/* Proficiency Bar */}
-          <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
-            <motion.div
-              initial={{ width: 0 }}
-              whileInView={{ width: `${skill.proficiency}%` }}
-              transition={{ duration: 1, delay: index * 0.1 }}
-              className="h-full bg-gradient-to-r from-primary-400 to-primary-600 rounded-full"
-            />
-          </div>
+        {/* Engineering Description */}
+        {skill.description && (
+          <p className="text-[11px] font-mono text-gray-300 text-center leading-relaxed relative z-10 px-1 py-1">
+            {skill.description}
+          </p>
+        )}
+
+        {/* Proficiency Bar */}
+        <div className="relative z-10 w-full bg-white/10 rounded-full h-1.5 overflow-hidden mt-2">
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: `${skill.proficiency}%` }}
+            transition={{ duration: 1, delay: index * 0.08 }}
+            className="h-full bg-gradient-to-r from-primary-400 to-primary-600 rounded-full"
+          />
         </div>
 
         {/* Glass Reflection */}
