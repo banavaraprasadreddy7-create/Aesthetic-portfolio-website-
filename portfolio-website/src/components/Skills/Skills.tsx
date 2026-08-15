@@ -8,7 +8,7 @@ import type { SkillCategory } from '../../types';
 import { staggerContainer } from '../../utils/animations';
 
 export function Skills() {
-  const [activeCategory, setActiveCategory] = useState<SkillCategory>('Frontend');
+  const [activeCategory, setActiveCategory] = useState<SkillCategory>('Embedded Systems');
 
   const filteredSkills = skillsData.filter(
     skill => skill.category === activeCategory
@@ -17,9 +17,10 @@ export function Skills() {
   return (
     <section id="skills" className="section-container">
       <SectionTitle 
-        title="Technical Skills" 
-        highlight="Skills"
-        subtitle="Technologies and tools I work with"
+        title="Technical ECE Skills" 
+        highlight="ECE Skills"
+        subtitle="Microcontrollers, circuit analysis, PCB layout, VLSI digital logic, and software stacks"
+        icLabel="IC_TECHNICAL_SKILLS_MATRIX"
       />
 
       <SkillTabs 

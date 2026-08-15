@@ -1,33 +1,32 @@
 import { Navbar } from './components/Navigation/Navbar';
 import { Hero } from './components/Hero/Hero';
 import { About } from './components/About/About';
+import { ECEProjectsSection } from './components/Projects/ECEProjectsSection';
 import { Skills } from './components/Skills/Skills';
 import { Experience } from './components/Experience/Experience';
 import { Contact } from './components/Contact/Contact';
 import { ScrollingBanner } from './components/shared/ScrollingBanner';
+import { ECEBackgroundCanvas } from './components/shared/ECEBackgroundCanvas';
+import { ECEFloating3DComponentsBackground } from './components/shared/ECEFloating3DComponentsBackground';
+import { InteractivePCBWorkbench } from './components/shared/InteractivePCBWorkbench';
+import { OscilloscopeVisualizer } from './components/shared/OscilloscopeVisualizer';
 import { useScrollProgress } from './hooks/useScrollAnimation';
+import { useLabMode } from './hooks/useLabMode';
 import { motion, useScroll } from 'framer-motion';
-import bgVid from './assets/bgvid.mp4';
 
 function App() {
   useScrollProgress();
   const { scrollYProgress } = useScroll();
+  const { is3DMode, toggleLabMode, webGLSupported } = useLabMode();
 
   return (
-    <div className="relative min-h-screen text-white z-0">
-      {/* Video Background */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="fixed inset-0 w-full h-full object-cover z-[-15] pointer-events-none"
-      >
-        <source src={bgVid} type="video/mp4" />
-      </video>
-      
-      {/* Overlay to ensure text readability */}
-      <div className="absolute inset-0 bg-dark-950/80 z-[-10] pointer-events-none fixed" />
+    <div className="relative min-h-screen text-white z-0 bg-dark-950">
+      {/* 3D Floating ECE Electronic Components in 3D Mode */}
+      {is3DMode ? (
+        <ECEFloating3DComponentsBackground />
+      ) : (
+        <ECEBackgroundCanvas />
+      )}
       
       {/* Scroll Progress Bar */}
       <motion.div
@@ -35,9 +34,21 @@ function App() {
         style={{ scaleX: scrollYProgress }}
       />
 
-      <Navbar />
-      <Hero />
+      <Navbar
+        is3DMode={is3DMode}
+        toggleLabMode={toggleLabMode}
+        webGLSupported={webGLSupported}
+      />
+      <Hero is3DMode={is3DMode} />
+      
+      {/* Interactive Hardware PCB Workbench & Oscilloscope Section */}
+      <div className="section-container pt-4 pb-12 space-y-8">
+        <InteractivePCBWorkbench />
+        <OscilloscopeVisualizer />
+      </div>
+
       <About />
+      <ECEProjectsSection />
       <Experience />
       <Skills />
       <ScrollingBanner />

@@ -3,7 +3,11 @@ import { HeroContent } from './HeroContent';
 import { ScrollIndicator } from './ScrollIndicator';
 import { useRef } from 'react';
 
-export function Hero() {
+interface HeroProps {
+  is3DMode?: boolean;
+}
+
+export function Hero({ is3DMode }: HeroProps) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -22,7 +26,7 @@ export function Hero() {
         style={{ y, opacity }}
         className="relative z-10 w-full"
       >
-        <HeroContent />
+        <HeroContent is3DMode={is3DMode} />
       </motion.div>
 
       <ScrollIndicator />

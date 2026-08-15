@@ -1,4 +1,4 @@
-export type SkillCategory = 'Frontend' | 'Backend' | 'Tools' | 'AI Tools';
+export type SkillCategory = 'Embedded Systems' | 'Electronics' | 'VLSI / Digital' | 'Software';
 
 export interface Skill {
   id: string;

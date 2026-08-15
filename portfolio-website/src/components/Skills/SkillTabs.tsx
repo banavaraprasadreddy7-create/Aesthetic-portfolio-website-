@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import type { SkillCategory } from '../../types';
 import { cn } from '../../utils/cn';
 
-const categories: SkillCategory[] = ['Frontend', 'Backend', 'Tools', 'AI Tools'];
+const categories: SkillCategory[] = ['Embedded Systems', 'Electronics', 'VLSI / Digital', 'Software'];
 
 interface SkillTabsProps {
   activeCategory: SkillCategory;

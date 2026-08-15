@@ -41,13 +41,13 @@
   .glass-card {
     @apply relative overflow-hidden;
     background: linear-gradient(135deg, 
-      rgba(255, 255, 255, 0.1), 
-      rgba(255, 140, 0, 0.15)
+      rgba(255, 255, 255, 0.07), 
+      rgba(255, 140, 0, 0.12)
     );
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 140, 0, 0.25);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.47);
   }
 
   .glass-card::before {
@@ -78,6 +78,29 @@
 
   .section-container {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20;
+  }
+
+  /* ECE Electronics Lab & PCB Workstation Utility Classes */
+  .ece-badge {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono tracking-wider border border-primary-500/30 bg-primary-950/40 text-primary-400;
+  }
+
+  .ece-badge-cyan {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono tracking-wider border border-cyan-500/30 bg-cyan-950/40 text-cyan-400;
+  }
+
+  .led-indicator {
+    @apply w-2 h-2 rounded-full inline-block animate-pulse;
+    box-shadow: 0 0 8px currentColor;
+  }
+
+  .ic-header-tag {
+    @apply text-[10px] font-mono tracking-widest text-primary-400/80 uppercase flex items-center gap-1 mb-2;
+  }
+
+  .pcb-trace-line {
+    background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.4), transparent);
+    height: 1px;
   }
 }
 

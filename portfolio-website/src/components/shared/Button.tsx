@@ -9,6 +9,8 @@ interface ButtonProps {
   icon?: LucideIcon;
   onClick?: () => void;
   className?: string;
+  disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
 }
 
 export function Button({ 
@@ -17,7 +19,9 @@ export function Button({
   size = 'md',
   icon: Icon,
   onClick,
-  className 
+  className,
+  disabled = false,
+  type = 'submit'
 }: ButtonProps) {
   const baseStyles = 'font-medium rounded-lg transition-all duration-300 flex items-center gap-2';
   
@@ -35,10 +39,12 @@ export function Button({
 
   return (
     <motion.button
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+      type={type}
+      disabled={disabled}
+      whileHover={disabled ? undefined : { scale: 1.05 }}
+      whileTap={disabled ? undefined : { scale: 0.95 }}
       onClick={onClick}
-      className={cn(baseStyles, variants[variant], sizes[size], className)}
+      className={cn(baseStyles, variants[variant], sizes[size], disabled && 'opacity-60 cursor-not-allowed', className)}
     >
       {Icon && <Icon className="w-5 h-5" />}
       {children}
