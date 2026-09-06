@@ -3,6 +3,7 @@ import { Hero } from './components/Hero/Hero';
 import { About } from './components/About/About';
 import { Skills } from './components/Skills/Skills';
 import { Experience } from './components/Experience/Experience';
+import { ResumeSection } from './components/Resume/ResumeSection';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/shared/Footer';
 import { ScrollingBanner } from './components/shared/ScrollingBanner';
@@ -75,6 +76,7 @@ function App() {
         <ECEProjectsSection />
       </Suspense>
       <Experience />
+      <ResumeSection />
       <Skills />
       <ScrollingBanner />
       <Contact />
