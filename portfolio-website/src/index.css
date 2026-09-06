@@ -13,10 +13,15 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+    width: 100%;
+    min-width: 320px;
   }
 
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
   }
 
   ::-webkit-scrollbar {
@@ -85,12 +90,12 @@
   }
 
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20;
+    @apply max-w-7xl mx-auto px-3.5 xs:px-4 sm:px-6 lg:px-8 py-8 xs:py-10 sm:py-16 md:py-20 overflow-hidden;
   }
 
   /* ECE Electronics Lab & PCB Workstation Utility Classes */
   .ece-badge {
-    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono tracking-wider border border-primary-500/30 bg-primary-950/40 text-primary-400;
+    @apply inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-mono tracking-wider border border-primary-500/30 bg-primary-950/40 text-primary-400;
   }
 
   .ece-badge-cyan {

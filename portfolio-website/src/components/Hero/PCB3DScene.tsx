@@ -225,7 +225,7 @@ export function PCB3DScene() {
   }, []);
 
   return (
-    <div className="w-full h-[320px] md:h-[400px] relative">
+    <div className="w-full h-[260px] xs:h-[300px] sm:h-[340px] md:h-[400px] relative">
       <Canvas 
         dpr={[1, 1.5]}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
@@ -256,11 +256,11 @@ export function PCB3DScene() {
       {/* HTML Modal Information Overlay */}
       {selectedComponent && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-dark-950/80 backdrop-blur-md animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-dark-950/80 backdrop-blur-md animate-fadeIn"
           onClick={() => setSelectedComponent(null)}
         >
           <div 
-            className="glass-card max-w-lg w-full p-6 rounded-2xl border border-primary-500/40 shadow-2xl relative space-y-4"
+            className="glass-card max-w-lg w-full p-4 sm:p-6 rounded-2xl border border-primary-500/40 shadow-2xl relative space-y-4 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button

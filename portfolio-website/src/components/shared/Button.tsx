@@ -32,9 +32,9 @@ export function Button({
   };
 
   const sizes = {
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-6 py-3 text-base',
-    lg: 'px-8 py-4 text-lg'
+    sm: 'px-3 xs:px-4 py-1.5 xs:py-2 text-xs xs:text-sm',
+    md: 'px-4 xs:px-6 py-2.5 xs:py-3 text-sm sm:text-base',
+    lg: 'px-5 xs:px-6 sm:px-8 py-3 sm:py-4 text-sm xs:text-base sm:text-lg'
   };
 
   return (

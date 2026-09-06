@@ -28,9 +28,9 @@ export function Skills() {
         setActiveCategory={setActiveCategory}
       />
 
-      {/* Category Title Background */}
-      <div className="relative mb-16">
-        <h3 className="text-9xl font-bold text-gray-800/10 text-center select-none">
+      {/* Category Title Background - Responsive size and overflow hidden */}
+      <div className="relative mb-8 sm:mb-12 overflow-hidden">
+        <h3 className="text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-bold text-gray-800/10 text-center select-none truncate px-4">
           {activeCategory}
         </h3>
       </div>
@@ -42,7 +42,7 @@ export function Skills() {
         initial="initial"
         whileInView="animate"
         viewport={{ once: true }}
-        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 perspective-1000"
+        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 perspective-1000"
       >
         {filteredSkills.map((skill, index) => (
           <SkillCard key={skill.id} skill={skill} index={index} />

@@ -4,6 +4,7 @@ import { About } from './components/About/About';
 import { Skills } from './components/Skills/Skills';
 import { Experience } from './components/Experience/Experience';
 import { Contact } from './components/Contact/Contact';
+import { Footer } from './components/shared/Footer';
 import { ScrollingBanner } from './components/shared/ScrollingBanner';
 import { ECEBackgroundCanvas } from './components/shared/ECEBackgroundCanvas';
 import { useScrollProgress } from './hooks/useScrollAnimation';
@@ -77,8 +78,7 @@ function App() {
       <Skills />
       <ScrollingBanner />
       <Contact />
-      
-      {/* Add more sections as needed */}
+      <Footer />
     </div>
   );
 }

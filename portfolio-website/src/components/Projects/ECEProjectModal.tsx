@@ -25,38 +25,39 @@ export function ECEProjectModal({ project, onClose }: ECEProjectModalProps) {
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 overflow-y-auto bg-dark-950/80 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto bg-dark-950/80 backdrop-blur-md">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.3 }}
-        className="glass-card w-full max-w-4xl rounded-2xl border border-primary-500/40 p-6 md:p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative"
+        className="glass-card w-full max-w-4xl rounded-2xl border border-primary-500/40 p-3.5 xs:p-5 sm:p-6 md:p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative"
       >
         {/* Modal Header */}
-        <div className="flex items-start justify-between border-b border-white/10 pb-4 mb-6">
-          <div className="flex items-center gap-3">
-            <span className="text-4xl">{project.image}</span>
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-primary-950/80 border border-primary-500/40 text-primary-400 font-semibold uppercase">
+        <div className="flex items-start justify-between border-b border-white/10 pb-4 mb-4 sm:mb-6 gap-3">
+          <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
+            <span className="text-2xl xs:text-3xl sm:text-4xl shrink-0">{project.image}</span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1">
+                <span className="text-[9px] sm:text-xs font-mono px-2 sm:px-2.5 py-0.5 rounded bg-primary-950/80 border border-primary-500/40 text-primary-400 font-semibold uppercase">
                   {project.category}
                 </span>
-                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30 flex items-center gap-1">
+                <span className="text-[9px] sm:text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30 flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  VERIFIED HARDWARE BUILD
+                  VERIFIED HARDWARE
                 </span>
               </div>
-              <h3 className="text-2xl md:text-3xl font-bold text-white">{project.title}</h3>
-              <p className="text-sm font-mono text-gray-400">{project.subtitle}</p>
+              <h3 className="text-base xs:text-lg sm:text-2xl md:text-3xl font-bold text-white break-words">{project.title}</h3>
+              <p className="text-xs sm:text-sm font-mono text-gray-400">{project.subtitle}</p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-full bg-dark-900 border border-white/10 text-gray-400 hover:text-white hover:bg-dark-800 transition-colors"
+            className="p-1.5 sm:p-2 rounded-full bg-dark-900 border border-white/10 text-gray-400 hover:text-white hover:bg-dark-800 transition-colors shrink-0"
+            aria-label="Close project modal"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
 
@@ -176,13 +177,13 @@ export function ECEProjectModal({ project, onClose }: ECEProjectModalProps) {
               ))}
             </div>
 
-            <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+            <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-2.5 sm:gap-3 w-full sm:w-auto justify-end">
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-lg bg-dark-900 hover:bg-dark-800 text-white text-xs font-mono flex items-center gap-2 border border-white/10 transition-colors"
+                  className="px-4 py-2 rounded-lg bg-dark-900 hover:bg-dark-800 text-white text-xs font-mono flex items-center justify-center gap-2 border border-white/10 transition-colors w-full xs:w-auto"
                 >
                   <GitBranch className="w-4 h-4 text-primary-400" />
                   <span>GitHub Repository</span>
@@ -193,7 +194,7 @@ export function ECEProjectModal({ project, onClose }: ECEProjectModalProps) {
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-xs font-mono font-bold flex items-center gap-2 shadow-md transition-colors"
+                  className="px-4 py-2 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-xs font-mono font-bold flex items-center justify-center gap-2 shadow-md transition-colors w-full xs:w-auto"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>Live Project Demo</span>

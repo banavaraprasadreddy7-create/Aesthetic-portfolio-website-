@@ -1,9 +1,9 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 
 export const telemetryRouter = Router();
 
 // GET /api/telemetry - Returns current ESP32 microcontroller telemetry state
-telemetryRouter.get('/', (req: Request, res: Response) => {
+telemetryRouter.get('/', (_req: Request, res: Response) => {
   const distance = +(20 + Math.random() * 380).toFixed(1);
   const cpuTemp = +(38 + Math.random() * 8).toFixed(1);
   const freeSram = +(320 + Math.random() * 40).toFixed(0);

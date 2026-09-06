@@ -71,18 +71,18 @@ export function Navbar({ is3DMode = true, toggleLabMode = () => {}, webGLSupport
       style={{ backgroundColor }}
       className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+      <div className="max-w-7xl mx-auto px-2.5 xs:px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo & ECE Workbench Indicator */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="flex items-center gap-3"
+            className="flex items-center gap-2 xs:gap-2.5 sm:gap-3"
           >
-            <div className="w-11 h-11 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center text-white font-bold text-lg border border-primary-300/40 shadow-[0_0_15px_rgba(249,115,22,0.3)]">
+            <div className="w-8 h-8 xs:w-9 xs:h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center text-white font-bold text-xs xs:text-sm sm:text-base border border-primary-300/40 shadow-[0_0_15px_rgba(249,115,22,0.3)] shrink-0">
               VP
             </div>
-            <div className="hidden sm:flex flex-col text-left">
+            <div className="hidden lg:flex flex-col text-left">
               <span className="text-xs font-mono font-bold tracking-wider text-white flex items-center gap-1.5">
                 ECE LAB WORKBENCH
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse inline-block shadow-[0_0_6px_#10b981]" />
@@ -98,14 +98,14 @@ export function Navbar({ is3DMode = true, toggleLabMode = () => {}, webGLSupport
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="hidden md:flex items-center gap-8"
+            className="hidden md:flex items-center md:gap-3.5 lg:gap-8"
           >
             {navItems.map((item) => (
               <motion.button
                 key={item.name}
                 onClick={() => scrollToSection(item.href)}
                 className={cn(
-                  'text-sm font-medium transition-colors duration-300 hover:text-primary-500',
+                  'md:text-xs lg:text-sm font-medium transition-colors duration-300 hover:text-primary-500 whitespace-nowrap',
                   activeSection === item.href.slice(1) 
                     ? 'text-primary-500' 
                     : 'text-gray-300'
@@ -123,7 +123,7 @@ export function Navbar({ is3DMode = true, toggleLabMode = () => {}, webGLSupport
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
-            className="flex items-center gap-3"
+            className="flex items-center gap-1.5 xs:gap-2.5 sm:gap-3"
           >
             <LabModeToggle
               is3DMode={is3DMode}
@@ -140,7 +140,7 @@ export function Navbar({ is3DMode = true, toggleLabMode = () => {}, webGLSupport
             {/* Mobile Hamburger Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-dark-900 border border-white/10 text-gray-300 md:hidden hover:text-white"
+              className="p-1.5 xs:p-2 rounded-lg bg-dark-900 border border-white/10 text-gray-300 md:hidden hover:text-white shrink-0"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 
 export const projectsRouter = Router();
 
@@ -19,7 +19,7 @@ const projectsData = [
 ];
 
 // GET /api/projects - Returns ECE project catalog
-projectsRouter.get('/', (req: Request, res: Response) => {
+projectsRouter.get('/', (_req: Request, res: Response) => {
   res.json({
     success: true,
     totalProjects: projectsData.length,

@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { contactRouter } from './routes/contact';
@@ -16,7 +17,7 @@ app.use(cors({
 app.use(express.json());
 
 // Health Check API
-app.get('/api/health', (req, res) => {
+app.get('/api/health', (_req, res) => {
   res.json({
     status: 'SYS_ONLINE',
     system: 'ECE Lab Backend API Server',

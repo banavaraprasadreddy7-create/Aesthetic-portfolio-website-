@@ -122,48 +122,48 @@ export function OscilloscopeVisualizer() {
   }, [waveform, frequency, dutyCycle, isPlaying]);
 
   return (
-    <div className="glass-card rounded-2xl p-6 border border-emerald-500/30 shadow-2xl relative overflow-hidden my-12">
+    <div className="glass-card rounded-2xl p-3 xs:p-4 sm:p-6 border border-emerald-500/30 shadow-2xl relative overflow-hidden my-6 sm:my-12">
       {/* Oscilloscope Instrument Bezel Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 mb-4 border-b border-white/10 gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
-            <Activity className="w-5 h-5 animate-pulse" />
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 mb-4 border-b border-white/10 gap-3 sm:gap-4">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-emerald-950/80 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+            <Activity className="w-4 h-4 sm:w-5 sm:h-5 animate-pulse" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/40 font-bold uppercase">
-                RIGOL DSO-2000
+              <span className="text-[9px] sm:text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/40 font-bold uppercase">
+                DSO-2000
               </span>
-              <span className="text-[10px] font-mono text-cyan-400 flex items-center gap-1">
+              <span className="text-[9px] sm:text-[10px] font-mono text-cyan-400 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 TRIG'D (AUTO)
               </span>
             </div>
-            <h3 className="text-lg font-bold text-white">Digital Storage Oscilloscope &amp; Waveform Analyzer</h3>
+            <h3 className="text-sm xs:text-base sm:text-lg font-bold text-white">Digital Oscilloscope &amp; Waveform Analyzer</h3>
           </div>
         </div>
 
         {/* Telemetry Metrics Readout */}
-        <div className="flex items-center gap-3 text-xs font-mono bg-dark-950 px-3 py-1.5 rounded-lg border border-white/10">
+        <div className="flex items-center gap-2 sm:gap-3 text-[10px] xs:text-[11px] sm:text-xs font-mono bg-dark-950 px-2 xs:px-2.5 sm:px-3 py-1.5 rounded-lg border border-white/10 w-full sm:w-auto justify-between sm:justify-start flex-wrap">
           <div>
-            <span className="text-gray-400 text-[10px] block">Vpp:</span>
+            <span className="text-gray-400 text-[8px] xs:text-[9px] sm:text-[10px] block">Vpp:</span>
             <span className="text-emerald-400 font-bold">3.30 V</span>
           </div>
-          <div className="w-[1px] h-6 bg-white/10" />
+          <div className="w-[1px] h-5 sm:h-6 bg-white/10" />
           <div>
-            <span className="text-gray-400 text-[10px] block">Vrms:</span>
+            <span className="text-gray-400 text-[8px] xs:text-[9px] sm:text-[10px] block">Vrms:</span>
             <span className="text-cyan-400 font-bold">2.33 V</span>
           </div>
-          <div className="w-[1px] h-6 bg-white/10" />
+          <div className="w-[1px] h-5 sm:h-6 bg-white/10" />
           <div>
-            <span className="text-gray-400 text-[10px] block">Freq:</span>
+            <span className="text-gray-400 text-[8px] xs:text-[9px] sm:text-[10px] block">Freq:</span>
             <span className="text-primary-400 font-bold">{frequency}.00 kHz</span>
           </div>
         </div>
       </div>
 
       {/* Main CRT Scope Screen & Side Controls */}
-      <div className="grid lg:grid-cols-12 gap-6 items-center">
+      <div className="grid lg:grid-cols-12 gap-5 sm:gap-6 items-center">
         {/* Scope Canvas Display */}
         <div className="lg:col-span-8 relative">
           <div className="rounded-xl overflow-hidden border-2 border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.15)] relative">
@@ -171,25 +171,25 @@ export function OscilloscopeVisualizer() {
               ref={canvasRef}
               width={640}
               height={320}
-              className="w-full h-[240px] sm:h-[280px] block bg-dark-950"
+              className="w-full h-[180px] xs:h-[220px] sm:h-[260px] md:h-[280px] block bg-dark-950"
             />
             {/* Screen Overlay Text */}
-            <div className="absolute top-2 left-3 text-[10px] font-mono text-emerald-400/80 pointer-events-none">
+            <div className="absolute top-2 left-3 text-[9px] sm:text-[10px] font-mono text-emerald-400/80 pointer-events-none">
               CH1: 1.00V/div • 10.0us/div • {waveform.toUpperCase()} MODE
             </div>
           </div>
         </div>
 
         {/* Oscilloscope Signal Controls Panel */}
-        <div className="lg:col-span-4 space-y-4 bg-dark-950/80 p-4 rounded-xl border border-white/10">
+        <div className="lg:col-span-4 space-y-3 sm:space-y-4 bg-dark-950/80 p-3 xs:p-3.5 sm:p-4 rounded-xl border border-white/10">
           <div>
-            <span className="text-[10px] font-mono text-gray-400 uppercase tracking-widest block mb-2">
+            <span className="text-[9px] sm:text-[10px] font-mono text-gray-400 uppercase tracking-widest block mb-2">
               WAVEFORM GENERATOR SELECT
             </span>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
               <button
                 onClick={() => setWaveform('pwm')}
-                className={`px-3 py-2 rounded-lg text-xs font-mono font-bold transition-all border ${
+                className={`px-2 xs:px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-[10px] xs:text-[11px] sm:text-xs font-mono font-bold transition-all border text-center ${
                   waveform === 'pwm'
                     ? 'bg-cyan-950/80 border-cyan-500 text-cyan-400 shadow-[0_0_10px_rgba(0,240,255,0.2)]'
                     : 'bg-dark-900 border-white/10 text-gray-400 hover:text-white'
@@ -200,7 +200,7 @@ export function OscilloscopeVisualizer() {
 
               <button
                 onClick={() => setWaveform('sine')}
-                className={`px-3 py-2 rounded-lg text-xs font-mono font-bold transition-all border ${
+                className={`px-2 xs:px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-[10px] xs:text-[11px] sm:text-xs font-mono font-bold transition-all border text-center ${
                   waveform === 'sine'
                     ? 'bg-emerald-950/80 border-emerald-500 text-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
                     : 'bg-dark-900 border-white/10 text-gray-400 hover:text-white'
@@ -211,7 +211,7 @@ export function OscilloscopeVisualizer() {
 
               <button
                 onClick={() => setWaveform('clock')}
-                className={`px-3 py-2 rounded-lg text-xs font-mono font-bold transition-all border ${
+                className={`px-2 xs:px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-[10px] xs:text-[11px] sm:text-xs font-mono font-bold transition-all border text-center ${
                   waveform === 'clock'
                     ? 'bg-purple-950/80 border-purple-500 text-purple-400'
                     : 'bg-dark-900 border-white/10 text-gray-400 hover:text-white'
@@ -222,7 +222,7 @@ export function OscilloscopeVisualizer() {
 
               <button
                 onClick={() => setWaveform('echo')}
-                className={`px-3 py-2 rounded-lg text-xs font-mono font-bold transition-all border ${
+                className={`px-2 xs:px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-[10px] xs:text-[11px] sm:text-xs font-mono font-bold transition-all border text-center ${
                   waveform === 'echo'
                     ? 'bg-orange-950/80 border-orange-500 text-orange-400'
                     : 'bg-dark-900 border-white/10 text-gray-400 hover:text-white'
@@ -234,9 +234,9 @@ export function OscilloscopeVisualizer() {
           </div>
 
           {/* Frequency & Duty Cycle Sliders */}
-          <div className="space-y-3 pt-2">
+          <div className="space-y-2.5 sm:space-y-3 pt-1">
             <div>
-              <div className="flex justify-between text-xs font-mono text-gray-300 mb-1">
+              <div className="flex justify-between text-[11px] sm:text-xs font-mono text-gray-300 mb-1">
                 <span>Signal Frequency</span>
                 <span className="text-emerald-400 font-bold">{frequency} kHz</span>
               </div>
@@ -246,13 +246,13 @@ export function OscilloscopeVisualizer() {
                 max={100}
                 value={frequency}
                 onChange={(e) => setFrequency(Number(e.target.value))}
-                className="w-full accent-emerald-500 bg-dark-900 h-1.5 rounded-lg cursor-pointer"
+                className="w-full accent-emerald-500 bg-dark-900 h-2 rounded-lg cursor-pointer"
               />
             </div>
 
             {waveform === 'pwm' && (
               <div>
-                <div className="flex justify-between text-xs font-mono text-gray-300 mb-1">
+                <div className="flex justify-between text-[11px] sm:text-xs font-mono text-gray-300 mb-1">
                   <span>PWM Duty Cycle</span>
                   <span className="text-cyan-400 font-bold">{dutyCycle}%</span>
                 </div>
@@ -262,7 +262,7 @@ export function OscilloscopeVisualizer() {
                   max={90}
                   value={dutyCycle}
                   onChange={(e) => setDutyCycle(Number(e.target.value))}
-                  className="w-full accent-cyan-500 bg-dark-900 h-1.5 rounded-lg cursor-pointer"
+                  className="w-full accent-cyan-500 bg-dark-900 h-2 rounded-lg cursor-pointer"
                 />
               </div>
             )}
@@ -272,14 +272,14 @@ export function OscilloscopeVisualizer() {
           <div className="pt-2 flex items-center justify-between border-t border-white/10">
             <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-mono font-bold flex items-center gap-1.5 transition-colors"
+              className="px-3 sm:px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] sm:text-xs font-mono font-bold flex items-center gap-1.5 transition-colors active:scale-95"
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              <span>{isPlaying ? 'FREEZE WAVEFORM' : 'RUN OSCILLOSCOPE'}</span>
+              <span>{isPlaying ? 'FREEZE WAVE' : 'RUN SCOPE'}</span>
             </button>
 
-            <span className="text-[10px] font-mono text-gray-400">
-              SAMPLING: 100MS/s
+            <span className="text-[9px] sm:text-[10px] font-mono text-gray-400">
+              100MS/s RATE
             </span>
           </div>
         </div>

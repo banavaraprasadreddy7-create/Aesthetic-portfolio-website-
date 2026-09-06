@@ -87,36 +87,36 @@ export function InteractivePCBWorkbench() {
   };
 
   return (
-    <div className="glass-card rounded-2xl p-6 border border-primary-500/30 shadow-2xl relative overflow-hidden my-12">
+    <div className="glass-card rounded-2xl p-3 xs:p-4 sm:p-6 border border-primary-500/30 shadow-2xl relative overflow-hidden my-6 sm:my-12">
       {/* Workbench Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 mb-6 border-b border-white/10 gap-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 mb-4 sm:mb-6 border-b border-white/10 gap-3 sm:gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs font-mono text-primary-400 mb-1">
-            <Cpu className="w-4 h-4 text-primary-500" />
-            <span>ECE INTERACTIVE HARDWARE WORKBENCH</span>
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-1" />
+          <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono text-primary-400 mb-1">
+            <Cpu className="w-4 h-4 text-primary-500 shrink-0" />
+            <span className="truncate">ECE INTERACTIVE WORKBENCH</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse ml-1 shrink-0" />
           </div>
-          <h3 className="text-xl md:text-2xl font-bold text-white">
+          <h3 className="text-base xs:text-lg sm:text-xl md:text-2xl font-bold text-white">
             Hardware Signal Pipeline Visualizer
           </h3>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end flex-wrap">
           <button
             onClick={() => setIsSimulating(!isSimulating)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-mono flex items-center gap-2 transition-all border ${
+            className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono flex items-center gap-1.5 sm:gap-2 transition-all border ${
               isSimulating
                 ? 'bg-emerald-950/60 text-emerald-400 border-emerald-500/40'
                 : 'bg-dark-900 text-gray-400 border-white/10'
             }`}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isSimulating ? 'animate-spin' : ''}`} />
-            {isSimulating ? 'SIGNAL STREAMING' : 'PAUSED'}
+            <span>{isSimulating ? 'STREAMING' : 'PAUSED'}</span>
           </button>
 
           <button
             onClick={handleNextStep}
-            className="px-3.5 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-xs font-mono font-semibold flex items-center gap-1.5 transition-all shadow-md"
+            className="px-2.5 xs:px-3 sm:px-3.5 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 text-white text-[11px] sm:text-xs font-mono font-semibold flex items-center gap-1.5 transition-all shadow-md active:scale-95"
           >
             <span>NEXT STAGE</span>
             <ChevronRight className="w-4 h-4" />
@@ -125,7 +125,7 @@ export function InteractivePCBWorkbench() {
       </div>
 
       {/* Signal Flow Diagram Bar: Sensor -> ESP32 -> Processing -> Output */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 xs:gap-2 sm:gap-3 mb-6 sm:mb-8">
         {hardwareComponents.map((comp, idx) => {
           const isActive = idx === activeStep;
           const isPast = idx < activeStep;
@@ -134,7 +134,7 @@ export function InteractivePCBWorkbench() {
             <button
               key={comp.id}
               onClick={() => setActiveStep(idx)}
-              className={`p-4 rounded-xl border text-left transition-all relative overflow-hidden group ${
+              className={`p-2 xs:p-2.5 sm:p-4 rounded-xl border text-left transition-all relative overflow-hidden group ${
                 isActive
                   ? 'bg-primary-950/40 border-primary-500 shadow-[0_0_20px_rgba(249,115,22,0.25)]'
                   : isPast
@@ -147,20 +147,20 @@ export function InteractivePCBWorkbench() {
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 to-cyan-400 animate-pulse" />
               )}
 
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-primary-400">
+              <div className="flex items-center justify-between mb-1 sm:mb-2">
+                <span className="text-[8px] xs:text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-primary-400">
                   STAGE 0{idx + 1}
                 </span>
-                {idx === 0 && <Radio className="w-3.5 h-3.5 text-orange-400" />}
-                {idx === 1 && <Cpu className="w-3.5 h-3.5 text-cyan-400" />}
-                {idx === 2 && <Activity className="w-3.5 h-3.5 text-purple-400" />}
-                {idx === 3 && <Zap className="w-3.5 h-3.5 text-emerald-400" />}
+                {idx === 0 && <Radio className="w-3.5 h-3.5 text-orange-400 shrink-0" />}
+                {idx === 1 && <Cpu className="w-3.5 h-3.5 text-cyan-400 shrink-0" />}
+                {idx === 2 && <Activity className="w-3.5 h-3.5 text-purple-400 shrink-0" />}
+                {idx === 3 && <Zap className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
               </div>
 
-              <h4 className="font-bold text-sm text-white mb-1 truncate group-hover:text-primary-400 transition-colors">
+              <h4 className="font-bold text-[11px] xs:text-xs sm:text-sm text-white mb-0.5 sm:mb-1 truncate group-hover:text-primary-400 transition-colors">
                 {comp.name}
               </h4>
-              <p className="text-[11px] font-mono text-gray-400">{comp.category}</p>
+              <p className="text-[9px] xs:text-[10px] sm:text-[11px] font-mono text-gray-400">{comp.category}</p>
             </button>
           );
         })}
@@ -180,11 +180,11 @@ export function InteractivePCBWorkbench() {
             style={{ position: 'relative' }}
           />
         </div>
-        <div className="flex justify-between text-[10px] font-mono text-gray-400 mt-1 px-1">
-          <span>Sensor Input</span>
-          <span>ESP32 MCU</span>
-          <span>Kalman Logic</span>
-          <span>Haptic Output</span>
+        <div className="flex justify-between text-[9px] sm:text-[10px] font-mono text-gray-400 mt-1 px-1">
+          <span>Sensor</span>
+          <span>ESP32</span>
+          <span>Kalman</span>
+          <span>Output</span>
         </div>
       </div>
 
@@ -196,65 +196,65 @@ export function InteractivePCBWorkbench() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -15 }}
           transition={{ duration: 0.3 }}
-          className="grid md:grid-cols-12 gap-6 bg-dark-950/80 p-5 rounded-xl border border-white/10"
+          className="grid md:grid-cols-12 gap-5 sm:gap-6 bg-dark-950/80 p-4 sm:p-5 rounded-xl border border-white/10"
         >
           {/* Left Column: Specs & Operating State */}
-          <div className="md:col-span-7 space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="md:col-span-7 space-y-3 sm:space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/10 pb-3 gap-2">
               <div>
-                <span className="text-[10px] font-mono text-primary-400 uppercase tracking-widest block">
+                <span className="text-[9px] sm:text-[10px] font-mono text-primary-400 uppercase tracking-widest block">
                   COMPONENT DATASHEET
                 </span>
-                <h4 className="text-lg font-bold text-white">{currentComp.name}</h4>
+                <h4 className="text-base sm:text-lg font-bold text-white">{currentComp.name}</h4>
               </div>
-              <span className="text-xs font-mono px-2.5 py-1 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center gap-1.5">
+              <span className="text-[11px] sm:text-xs font-mono px-2.5 py-1 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center gap-1.5 self-start sm:self-auto">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 {currentComp.status}
               </span>
             </div>
 
-            <p className="text-sm text-gray-300 leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-gray-300 leading-relaxed font-sans">
               {currentComp.description}
             </p>
 
-            <div className="grid grid-cols-2 gap-3 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
               <div className="p-2.5 rounded-lg bg-dark-900 border border-white/5">
-                <span className="text-[10px] font-mono text-gray-400 block">OPERATING VOLTAGE</span>
-                <span className="text-sm font-mono font-bold text-primary-400">{currentComp.voltage}</span>
+                <span className="text-[9px] sm:text-[10px] font-mono text-gray-400 block">OPERATING VOLTAGE</span>
+                <span className="text-xs sm:text-sm font-mono font-bold text-primary-400">{currentComp.voltage}</span>
               </div>
               <div className="p-2.5 rounded-lg bg-dark-900 border border-white/5">
-                <span className="text-[10px] font-mono text-gray-400 block">BUS INTERFACE</span>
-                <span className="text-sm font-mono font-bold text-cyan-400">{currentComp.interfaceType}</span>
+                <span className="text-[9px] sm:text-[10px] font-mono text-gray-400 block">BUS INTERFACE</span>
+                <span className="text-xs sm:text-sm font-mono font-bold text-cyan-400">{currentComp.interfaceType}</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Pin Wiring & Live Telemetry Metrics */}
-          <div className="md:col-span-5 space-y-4 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-6">
+          <div className="md:col-span-5 space-y-3 sm:space-y-4 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-6">
             <div>
-              <span className="text-[10px] font-mono text-gray-400 uppercase tracking-widest flex items-center gap-1.5 mb-2">
+              <span className="text-[9px] sm:text-[10px] font-mono text-gray-400 uppercase tracking-widest flex items-center gap-1.5 mb-2">
                 <Terminal className="w-3 h-3 text-primary-400" />
                 HARDWARE PIN MAPPING
               </span>
               <div className="space-y-1">
                 {currentComp.pinout.map((pin, idx) => (
-                  <div key={idx} className="flex items-center justify-between text-xs font-mono py-1 px-2.5 rounded bg-dark-900/90 border border-white/5">
-                    <span className="text-gray-300">{pin}</span>
-                    <span className="text-[10px] text-emerald-400 font-bold">CONNECTED</span>
+                  <div key={idx} className="flex items-center justify-between text-[11px] sm:text-xs font-mono py-1 px-2 sm:px-2.5 rounded bg-dark-900/90 border border-white/5">
+                    <span className="text-gray-300 truncate max-w-[70%]">{pin}</span>
+                    <span className="text-[9px] sm:text-[10px] text-emerald-400 font-bold shrink-0">CONNECTED</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="pt-2">
-              <span className="text-[10px] font-mono text-gray-400 uppercase tracking-widest block mb-2">
+            <div className="pt-1 sm:pt-2">
+              <span className="text-[9px] sm:text-[10px] font-mono text-gray-400 uppercase tracking-widest block mb-2">
                 LIVE METRICS
               </span>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                 {currentComp.metrics.map((m, idx) => (
-                  <div key={idx} className="text-center p-2 rounded bg-dark-900/60 border border-white/5">
-                    <span className="text-[9px] font-mono text-gray-400 block">{m.label}</span>
-                    <span className="text-xs font-mono font-bold text-white">{m.value}</span>
+                  <div key={idx} className="text-center p-1.5 sm:p-2 rounded bg-dark-900/60 border border-white/5 min-w-0">
+                    <span className="text-[8px] sm:text-[9px] font-mono text-gray-400 block truncate">{m.label}</span>
+                    <span className="text-[10px] xs:text-[11px] sm:text-xs font-mono font-bold text-white truncate block">{m.value}</span>
                   </div>
                 ))}
               </div>
