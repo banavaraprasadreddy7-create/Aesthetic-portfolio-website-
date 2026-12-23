@@ -258,7 +258,8 @@
 .portfolio[data-theme='light'] :is(.project-status, .technology-list li) { color: #522a88; background: #f2edfb; border-color: var(--border); }
 .portfolio[data-theme='light'] .project-card:hover { box-shadow: 0 10px 32px #29134f20; }
 .portfolio[data-theme='light'] .contact-form label { color: var(--portfolio-ink); }
-.portfolio[data-theme='light'] :is(.contact-form input, .contact-form textarea) { color: var(--portfolio-ink); background: #f8f8fc; border-color: #a4a8bc; }
+.portfolio[data-theme='light'] .contact-form :is(input, select, textarea) { color: var(--portfolio-ink); background: #f8f8fc; border-color: #a4a8bc; }
+.portfolio[data-theme='light'] .contact-form :is(input, select, textarea):focus { border-color: var(--portfolio-focus); }
 .portfolio[data-theme='light'] .form-notice.sent { color: #205f46; }
 .portfolio[data-theme='light'] .form-notice.error { color: #922544; }
 

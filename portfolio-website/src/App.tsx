@@ -1,16 +1,18 @@
 import {
   ArrowDownToLine, ArrowUp, ArrowUpRight, Binary, Blocks, ChevronDown,
-  CircuitBoard, Code2, Cpu, GraduationCap, Mail, Play, Terminal,
+  CircuitBoard, Code2, Cpu, GraduationCap, Play, Terminal,
 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { siC, siPython, siReact, siTypescript, siGit, siVite } from 'simple-icons';
 import { Entrance } from './components/Entrance/Entrance';
 import { rememberEntrance, shouldPlayEntrance } from './components/Entrance/preferences';
+import { Certifications } from './components/Certifications/Certifications';
 import { ContactForm } from './components/Contact/ContactForm';
+import { ContactLinks } from './components/Contact/ContactLinks';
 import { PortfolioHeader, type PortfolioTheme } from './components/Homepage/PortfolioHeader';
 import { GitHubIcon, PortfolioHero } from './components/Homepage/PortfolioHero';
 import { resume, resumeFilename } from './components/Homepage/resume';
-import { email, fullName, github, projects } from './data/portfolio';
+import { fullName, projects } from './data/portfolio';
 import './components/Homepage/homepage.css';
 
 const asset = import.meta.env.BASE_URL;
@@ -134,25 +136,13 @@ function Education() {
   );
 }
 
-function Certifications() {
-  return (
-    <section className="section-wrap content-section" id="certifications" tabIndex={-1} aria-labelledby="certifications-heading">
-      <div className="section-heading"><h2 id="certifications-heading">Certifications</h2></div>
-      <p className="body-copy">Verified credentials will appear here.</p>
-    </section>
-  );
-}
-
 function Contact() {
   return (
     <section className="section-wrap content-section contact-grid" id="contact" tabIndex={-1} aria-labelledby="contact-heading">
       <div>
-        <SectionHeading label="Contact" title="Let’s connect." id="contact-heading" />
-        <p className="contact-copy">I’m interested in embedded software and engineering internship opportunities. Reach out to discuss a role, a project or an idea.</p>
-        <div className="contact-links">
-          <a href={'mailto:' + email}><Mail size={18} aria-hidden="true" />{email}</a>
-          <a href={github}><GitHubIcon />GitHub<ArrowUpRight size={14} aria-hidden="true" /></a>
-        </div>
+        <SectionHeading label="Contact" title="Let's Connect" id="contact-heading" />
+        <p className="contact-copy">I'm open to internship opportunities, embedded systems projects, technical collaborations and professional connections.</p>
+        <ContactLinks />
       </div>
       <ContactForm />
     </section>

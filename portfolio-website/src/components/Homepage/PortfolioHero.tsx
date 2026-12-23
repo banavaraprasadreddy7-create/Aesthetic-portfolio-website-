@@ -1,6 +1,6 @@
 import { ArrowDownToLine, ArrowUpRight, Mail } from 'lucide-react';
 import { siGithub } from 'simple-icons';
-import { fullName, github } from '../../data/portfolio';
+import { github } from '../../data/portfolio';
 import { resume, resumeFilename } from './resume';
 
 const asset = import.meta.env.BASE_URL;
@@ -28,8 +28,8 @@ export function PortfolioHero() {
           </div>
         </div>
         <div className="hero-portrait">
-          <img src={`${asset}work/professional-portrait.jpeg`} alt={`Professional portrait of ${fullName}`}
-            width="413" height="413" fetchPriority="high" />
+          <img src={`${asset}work/processor.webp`} alt="Microchip on a black circuit board with violet traces"
+            width="960" height="960" fetchPriority="high" />
         </div>
       </div>
     </section>

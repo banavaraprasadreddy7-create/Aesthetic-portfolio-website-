@@ -21,11 +21,17 @@ Open the Vite URL printed by the terminal. The first root visit in a tab session
 
 `public/intro/vara-retro-intro.mp4` is a web-optimized 1080p copy of the supplied `VARA-Portfolio-Retro-Selective-Edit.mp4`. It contains the full 33-second edit and its original soundtrack. The video fits the viewport on desktop and mobile and starts muted. Visitors can select **Enable sound** during playback or **Play intro** if their browser blocks autoplay.
 
+## Certifications
+
+Add verified credentials to `src/data/certifications.ts` and place the public preview and downloadable PDF in `public/certificates/`. Use a copy with any private details permanently redacted. Add the issuer’s verification URL when one is available.
+
 ## Deployment
 
 For Vercel, set the project Root Directory to `portfolio-website` and select the Vite preset. Use `npm ci` to install, `npm run build` to build, and `dist` as the output directory. Select Node.js 24. Vercel serves the `api/contact.ts` function alongside the site. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite)
 
-Set `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASSWORD` and `CONTACT_TO_EMAIL` as server-side variables. Port 465 uses implicit TLS. Port 587 uses STARTTLS when the SMTP server advertises it. The form confirms success after the configured server accepts the message. The email link is available independently of the contact form. Review `.env.example` for variable names. Rate limits are scoped to each running server instance.
+Set `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASSWORD` and `CONTACT_TO_EMAIL` as server-side variables. Port 465 uses implicit TLS. Port 587 requires STARTTLS. The form confirms success after the configured SMTP server accepts the message and uses the visitor’s email for replies. Rate limits and duplicate-submission tracking are scoped to each running server instance. Review `.env.example` for variable names.
+
+For Gmail, set `EMAIL_PASSWORD` to an [App Password](https://support.google.com/accounts/answer/185833) for `EMAIL_USER`. A `535` SMTP error means Gmail rejected the credentials. Restart the local server after changing `.env`, or redeploy after changing the hosted environment variables.
 
 For a Node host, build first and start `npm run server`. Express serves both `dist` and `/api/contact`. Use `PORT` if the host assigns a port. If the frontend and Express use different origins, set `VITE_CONTACT_API` before building and `CONTACT_ALLOWED_ORIGIN` in the Express environment. The standalone Vite preview serves the frontend only.
 
