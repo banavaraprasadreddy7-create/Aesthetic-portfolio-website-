@@ -2,96 +2,58 @@ import 'dotenv/config';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
-function apiDevServerPlugin(): Plugin {
+function contactMiddleware(): Plugin {
   return {
-    name: 'api-contact-dev-server',
+    name: 'portfolio-contact',
     configureServer(server) {
-      server.middlewares.use('/api/contact', (req, res) => {
-        if (req.method === 'OPTIONS') {
-          res.statusCode = 200;
-          res.end();
-          return;
-        }
-
-        if (req.method !== 'POST') {
-          res.statusCode = 405;
-          res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify({ success: false, message: 'Method Not Allowed' }));
-          return;
-        }
-
-        let bodyStr = '';
-        req.on('data', (chunk: Buffer) => {
-          bodyStr += chunk.toString();
-        });
-
-        req.on('end', async () => {
-          try {
-            const body = JSON.parse(bodyStr || '{}');
-            (req as unknown as Record<string, unknown>).body = body;
-
-            const contactModule = await server.ssrLoadModule('/api/contact.ts');
-            const handler = contactModule.default;
-
-            const resAdapter = Object.assign(res, {
-              status(code: number) {
-                res.statusCode = code;
-                return resAdapter;
-              },
-              json(jsonBody: unknown) {
-                res.setHeader('Content-Type', 'application/json');
-                res.end(JSON.stringify(jsonBody));
-                return resAdapter;
-              },
-              send(data: unknown) {
-                res.end(typeof data === 'string' ? data : JSON.stringify(data));
-                return resAdapter;
-              },
-              redirect(url: string) {
-                res.statusCode = 302;
-                res.setHeader('Location', url);
-                res.end();
-                return resAdapter;
+      server.middlewares.use('/api/contact', async (req, res) => {
+        const respond = (status: number, message: string) => {
+          res.writeHead(status, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, message }));
+        };
+        try {
+          const request: typeof req & { body?: unknown } = req;
+          if (req.method === 'POST') {
+            const chunks: Buffer[] = [];
+            let length = 0;
+            for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+              length += chunk.length;
+              if (length > 32_768) {
+                req.resume();
+                return respond(413, 'Message data is too large.');
               }
-            });
-
-            await handler(req, resAdapter);
-          } catch (err) {
-            console.error('Error in local /api/contact dev middleware:', err);
-            res.statusCode = 500;
-            res.setHeader('Content-Type', 'application/json');
-            res.end(JSON.stringify({ success: false, message: 'Failed to send message' }));
+              chunks.push(chunk);
+            }
+            try {
+              request.body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+            } catch {
+              return respond(400, 'Invalid message data.');
+            }
           }
-        });
+          const { default: contact } = await server.ssrLoadModule('/api/contact.ts');
+          await contact(request, res);
+        } catch {
+          if (!res.headersSent) respond(500, 'The message could not be sent.');
+        }
       });
-    }
+    },
   };
 }
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), apiDevServerPlugin()],
+  plugins: [react(), contactMiddleware()],
   build: {
-    chunkSizeWarningLimit: 1000,
-    rollupOptions: {
+    chunkSizeWarningLimit: 950,
+    rolldownOptions: {
       output: {
-        manualChunks(id: string) {
-          if (id.includes('node_modules')) {
-            if (id.includes('three') || id.includes('@react-three')) {
-              return 'three-vendor';
-            }
-            if (id.includes('framer-motion')) {
-              return 'motion-vendor';
-            }
-            if (id.includes('lucide-react')) {
-              return 'lucide-vendor';
-            }
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
-              return 'react-vendor';
-            }
-          }
-        }
-      }
-    }
-  }
+        codeSplitting: {
+          groups: [
+            { name: 'webgl-engine', test: /node_modules[/\\]three[/\\]src[/\\]renderers/u, priority: 2 },
+            { name: 'webgl-core', test: /node_modules[/\\]three[/\\]/u, priority: 1 },
+            { name: 'webgl-effects', test: /node_modules[/\\](?:postprocessing|@react-three)[/\\]/u },
+          ],
+        },
+      },
+    },
+  },
 });

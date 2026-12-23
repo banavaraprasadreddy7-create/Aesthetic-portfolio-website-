@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://aesthetic-portfolio-website.vercel.app/sitemap.xml

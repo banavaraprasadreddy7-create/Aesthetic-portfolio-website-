@@ -1,25 +1,18 @@
-import { Router, type Request, type Response } from 'express';
+import { Router } from 'express';
+import { projects } from '../../src/data/portfolio.ts';
 
 export const projectsRouter = Router();
 
-const projectsData = [
-  {
-    id: 'smart-cane',
-    title: 'Smart Assistive Cane',
-    subtitle: 'ESP32 & Ultrasonic Obstacle Detection for Visually Impaired',
-    category: 'Embedded Systems',
-    status: 'HARDWARE_VERIFIED',
-    componentsCount: 5,
-    metrics: {
-      latency: '40 ms',
-      detectionRange: '2cm - 400cm',
-      collisionReduction: '85%'
-    }
-  }
-];
+const projectsData = projects.map((project) => ({
+  id: project.id,
+  title: project.name,
+  subtitle: project.summary,
+  category: project.category,
+  status: project.status,
+  repository: project.repository,
+}));
 
-// GET /api/projects - Returns ECE project catalog
-projectsRouter.get('/', (_req: Request, res: Response) => {
+projectsRouter.get('/', (_req, res) => {
   res.json({
     success: true,
     totalProjects: projectsData.length,

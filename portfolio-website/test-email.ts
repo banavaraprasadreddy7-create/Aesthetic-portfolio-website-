@@ -19,17 +19,16 @@ async function testEmail() {
   }
 
   try {
-    console.log('Connecting to Gmail SMTP server (smtp.gmail.com:587)...');
+    const host = process.env.EMAIL_HOST || process.env.SMTP_HOST || 'smtp.gmail.com';
+    const port = Number(process.env.EMAIL_PORT || process.env.SMTP_PORT || 587);
+    console.log(`Connecting to SMTP server (${host}:${port})...`);
     const transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 587,
-      secure: false,
+      host,
+      port,
+      secure: process.env.SMTP_SECURE === 'true' || port === 465,
       auth: { 
         user: user.trim(), 
         pass: pass.trim().replace(/\s+/g, '') 
-      },
-      tls: {
-        rejectUnauthorized: false
       }
     });
 
